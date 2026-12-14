@@ -1,0 +1,54 @@
+{
+  "standard": "2.11.0",
+  "id": "006",
+  "name": "pocket",
+  "title": "Pocket",
+  "type": "full-stack",
+  "tagline": "مصروف البيت والعائلة على جهازك، بلا حساب. ومع حساب MS اختياري يتزامن بين أجهزتك.",
+  "description": "متتبع مالي Local-First (PWA): الدخل والمصروف والديون والاشتراكات والميزانيات والتقارير وسلة التسوق. يعمل كاملاً في المتصفح (IndexedDB) بلا حساب؛ ومن يسجّل الدخول عبر MS تتزامن بياناته بين أجهزته.",
+  "features": [
+    "حركات دخل ومصروف بتصنيفات وأفراد العائلة",
+    "اشتراكات والتزامات متكررة مع تذكير",
+    "ديون لي وعليّ مع الدفعات",
+    "ميزانيات شهرية وتقارير لآخر 6 أشهر",
+    "سلة تسوق بكتالوج قابل للتعديل",
+    "نسخ احتياطي JSON وتصدير CSV",
+    "دخول اختياري عبر MS ومزامنة بين الأجهزة (آخر تعديل يفوز)"
+  ],
+  "addons": [
+    "Backend: PHP + Twig + Eloquent + MySQL (الدخول عبر MS والمزامنة فقط)"
+  ],
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "docs": {
+    "userGuide": true
+  },
+  "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "build": {
+    "root": "public",
+    "js": {
+      "src/js/main.js": "app.js"
+    },
+    "css": {
+      "src/sass/app.scss": "app.css"
+    },
+    "pages": [
+      "/"
+    ],
+    "swBypass": [
+      "/api/",
+      "/auth/"
+    ]
+  },
+  "docker": {
+    "redis": false
+  },
+  "gitignore": [
+    "/private/"
+  ],
+  "modules": [
+    "ms-sync"
+  ]
+}
