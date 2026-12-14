@@ -2,7 +2,7 @@
   "name": "foundation/p-006-pocket",
   "description": "Pocket",
   "type": "project",
-  "license": "MIT",
+  "license": "proprietary",
   "require": {
     "ext-mbstring": "*",
     "ext-pdo": "*",

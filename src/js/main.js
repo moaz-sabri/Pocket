@@ -181,7 +181,7 @@ async function start() {
     await ctx.refresh();
     const quick = () => {
         const action = QUICK.get(location.hash.slice(1));
-        if (!action) return;
+        if (typeof action !== "function") return;
         history.replaceState(null, "", "#dashboard");
         ctx.render();
         document.querySelector("dialog[open]")?.close();
